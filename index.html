@@ -2,1363 +2,393 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Símbolos Unicode</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Símbolos — Inicio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Símbolos">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans+Math&family=Noto+Emoji&family=Noto+Sans&display=swap" rel="stylesheet">
-<!-- Fuentes matemáticas para variables -->
-<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/stix-two-math">
+<script>
+  (function() {
+    const s = document.createElement('style');
+    if (navigator.onLine) {
+      s.textContent = "@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Mono:ital,wght@0,400;0,500&display=swap');";
+    } else {
+      s.textContent = `
+        @font-face { font-family:'Syne';   src:url('fonts/syne-variable.ttf') format('truetype'); font-weight:400 800; font-style:normal; font-display:swap; }
+        @font-face { font-family:'DM Mono';src:url('fonts/dm-mono-regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+      `;
+    }
+    document.head.appendChild(s);
+  })();
+</script>
 <style>
-  @font-face {
-    font-family: 'Latin Modern Math';
-    src: url('https://cdn.jsdelivr.net/gh/stipub/stixfonts/fonts/static_otf/STIXTwoMath-Regular.otf') format('opentype');
-    font-display: swap;
-  }
-</style>
-
-<style>
-:root {
-  --bg: #f7f5f0;
-  --bg2: #eeeae2;
-  --surface: #ffffff;
-  --surface2: #f0ece4;
-  --border: #ddd8ce;
-  --text: #1a1714;
-  --text2: #6b6460;
-  --accent: #2563eb;
-  --accent2: #38bdf8;
-  --accent3: #0ea5e9;
-  --shadow: rgba(0,0,0,0.08);
-  --shadow2: rgba(0,0,0,0.15);
-}
-
-@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141210;
-    --bg2: #1e1b18;
-    --surface: #262220;
-    --surface2: #302c28;
-    --border: #3d3830;
-    --text: #f0ece4;
-    --text2: #8c8480;
-    --accent: #3b82f6;
-    --accent2: #7dd3fc;
-    --accent3: #38bdf8;
-    --shadow: rgba(0,0,0,0.4);
-    --shadow2: rgba(0,0,0,0.6);
+    --bg: #f7f5f0;
+    --bg2: #eeeae2;
+    --surface: #ffffff;
+    --surface2: #f0ece4;
+    --border: #ddd8ce;
+    --text: #1a1714;
+    --text2: #6b6460;
+    --accent: #2563eb;
+    --accent2: #38bdf8;
+    --shadow: rgba(0,0,0,0.08);
+    --shadow2: rgba(0,0,0,0.15);
   }
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Syne', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  transition: background 0.3s, color 0.3s;
-}
-
-/* HEADER */
-header {
-  background: var(--bg2);
-  border-bottom: 1px solid var(--border);
-  padding: 20px 28px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 12px var(--shadow);
-}
-
-.header-top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-.logo span { color: var(--accent); }
-.logo-sub {
-  font-size: 10px;
-  font-weight: 400;
-  color: var(--text2);
-  letter-spacing: 0.2px;
-  margin-top: 2px;
-}
-
-/* SEARCH TRIGGER BUTTON */
-.search-trigger-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-}
-.search-trigger-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* SEARCH POPUP OVERLAY */
-#search-popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 50000;
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 80px;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-#search-popup-overlay.open {
-  display: flex;
-  animation: fadeIn 0.18s ease;
-}
-
-.search-popup-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  width: 100%;
-  max-width: 540px;
-  box-shadow: 0 24px 80px var(--shadow2);
-  animation: slideUp 0.22s cubic-bezier(0.22,1,0.36,1);
-  overflow: hidden;
-}
-
-/* SEARCH TYPE TABS */
-.search-type-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface2);
-}
-.search-type-tab {
-  flex: 1;
-  padding: 12px 8px;
-  border: none;
-  background: transparent;
-  color: var(--text2);
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  cursor: pointer;
-  transition: all 0.15s;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-}
-.search-type-tab:hover { color: var(--text); }
-.search-type-tab.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  background: var(--surface);
-}
-
-/* SEARCH INPUT ROW */
-.search-input-row {
-  display: flex;
-  align-items: center;
-  padding: 18px 20px 14px;
-  gap: 0;
-}
-
-.search-prefix {
-  font-family: 'DM Mono', monospace;
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--accent);
-  padding: 10px 14px;
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface2));
-  border: 1.5px solid var(--border);
-  border-right: none;
-  border-radius: 10px 0 0 10px;
-  white-space: nowrap;
-  user-select: none;
-  line-height: 1;
-}
-
-.search-divider {
-  width: 1.5px;
-  height: 42px;
-  background: var(--border);
-  flex-shrink: 0;
-}
-
-#search-popup-input {
-  flex: 1;
-  padding: 10px 16px;
-  border: 1.5px solid var(--border);
-  border-left: none;
-  border-radius: 0 10px 10px 0;
-  background: var(--surface);
-  color: var(--text);
-  font-family: 'DM Mono', monospace;
-  font-size: 18px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  min-width: 0;
-}
-#search-popup-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-#search-popup-input::placeholder { color: var(--text2); font-size: 14px; }
-
-.search-hint {
-  padding: 0 20px 10px;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--text2);
-}
-
-/* SEARCH RESULTS AREA */
-.search-popup-results {
-  padding: 0 16px 16px;
-  max-height: 340px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-/* LOADING STATE */
-.search-loading {
-  display: none;
-  text-align: center;
-  padding: 36px 20px;
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  color: var(--text2);
-  letter-spacing: 1px;
-}
-.search-loading.show { display: block; }
-.search-loading::after {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-left: 8px;
-  animation: pulse 0.6s infinite alternate;
-}
-@keyframes pulse {
-  from { opacity: 0.2; transform: scale(0.8); }
-  to   { opacity: 1;   transform: scale(1.2); }
-}
-
-.search-popup-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 8px;
-}
-
-.search-popup-no-results {
-  text-align: center;
-  padding: 32px 20px;
-  color: var(--text2);
-  font-size: 13px;
-  font-family: 'DM Mono', monospace;
-  display: none;
-}
-.search-popup-no-results.show { display: block; }
-
-/* STATS */
-.search-count {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  color: var(--text2);
-  padding: 4px 10px;
-  background: var(--surface2);
-  border-radius: 6px;
-  white-space: nowrap;
-}
-
-/* TABS */
-.tabs {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 1px;
-}
-.tabs::-webkit-scrollbar { display: none; }
-
-.tab-btn {
-  padding: 9px 16px;
-  border: none;
-  background: transparent;
-  color: var(--text2);
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-  letter-spacing: 0.3px;
-}
-
-.tab-btn:hover { color: var(--text); }
-.tab-btn.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-/* MAIN */
-main {
-  padding: 24px 28px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* SUBCATS */
-.subcat-strip {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.subcat-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  letter-spacing: 0.3px;
-}
-
-.subcat-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.subcat-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: white;
-}
-
-/* SECTION TITLE */
-.section-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text2);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 12px;
-}
-
-/* BOX */
-.box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px 12px 14px;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px var(--shadow2);
-  border-color: var(--accent);
-}
-
-.symbol {
-  font-size: 42px;
-  line-height: 1;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.box-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 100%;
-}
-
-.copy-btn, .info-btn {
-  width: 100%;
-  padding: 6px 0;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  transition: background 0.15s, transform 0.1s;
-}
-
-.copy-btn {
-  background: color-mix(in srgb, var(--accent3) 15%, transparent);
-  color: var(--accent3);
-}
-
-.copy-btn:hover { background: color-mix(in srgb, var(--accent3) 25%, transparent); }
-.copy-btn:active { transform: scale(0.95); }
-
-.copy-btn.copied {
-  background: var(--accent3);
-  color: white;
-}
-
-.info-btn {
-  background: color-mix(in srgb, var(--accent2) 15%, transparent);
-  color: color-mix(in srgb, var(--accent2) 80%, var(--text));
-}
-
-.info-btn:hover { background: color-mix(in srgb, var(--accent2) 25%, transparent); }
-.info-btn:active { transform: scale(0.95); }
-
-/* (search results now live in popup) */
-
-/* INFO MODAL */
-#info-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  backdrop-filter: blur(4px);
-  padding: 20px;
-}
-
-#info-modal.open {
-  display: flex;
-  animation: fadeIn 0.15s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px;
-  max-width: 420px;
-  width: 100%;
-  box-shadow: 0 20px 60px var(--shadow2);
-  animation: slideUp 0.2s ease;
-  position: relative;
-}
-
-@keyframes slideUp {
-  from { transform: translateY(16px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-.modal-symbol {
-  font-size: 72px;
-  text-align: center;
-  line-height: 1;
-  margin-bottom: 20px;
-  padding: 20px;
-  background: var(--bg2);
-  border-radius: 16px;
-}
-
-.modal-grid {
-  display: grid;
-  gap: 10px;
-}
-
-.modal-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 14px;
-  background: var(--surface2);
-  border-radius: 10px;
-  gap: 12px;
-}
-
-.modal-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--text2);
-  white-space: nowrap;
-}
-
-.modal-value {
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  color: var(--text);
-  word-break: break-all;
-  text-align: right;
-}
-
-.modal-copy-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.modal-copy-btn {
-  padding: 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface2);
-  color: var(--text);
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-align: center;
-}
-
-.modal-copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface2));
-}
-
-.modal-copy-btn.copied {
-  border-color: var(--accent3);
-  color: var(--accent3);
-  background: color-mix(in srgb, var(--accent3) 10%, var(--surface2));
-}
-
-.modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
-  border: none;
-  background: var(--surface2);
-  color: var(--text2);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-}
-
-.modal-close:hover {
-  background: var(--border);
-  color: var(--text);
-}
-
-/* SUBTAB CONTENT */
-.subtab-content { display: none; }
-.subtab-content.active { display: block; }
-
-/* FONT CLASSES */
-.font-music { font-family: 'Noto Music', sans-serif; }
-.font-math { font-family: 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif; }
-.font-math-vars {
-  font-family: 'STIX Two Math', 'Latin Modern Math', 'Noto Sans Math', serif;
-  font-size: 42px !important;
-}
-.font-symbols { font-family: 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif; }
-.font-emoji { font-family: 'Noto Emoji', sans-serif; }
-
-/* DOWNLOAD BUTTON */
-.download-btn {
-  position: fixed;
-  top: 16px;
-  right: 210px;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  text-decoration: none;
-  transition: all 0.15s;
-  box-shadow: 0 2px 10px var(--shadow);
-}
-.download-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* REPORT BUTTON */
-.report-btn {
-  position: fixed;
-  top: 16px;
-  right: 155px;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  text-decoration: none;
-  transition: all 0.15s;
-  box-shadow: 0 2px 10px var(--shadow);
-}
-.report-btn:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-}
-
-/* SHARE BUTTON */
-.share-btn {
-  position: fixed;
-  top: 16px;
-  right: 20px;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  box-shadow: 0 2px 10px var(--shadow);
-}
-.share-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* SHARE POPUP */
-#share-popup {
-  position: fixed;
-  top: 58px;
-  right: 20px;
-  z-index: 300;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  width: 300px;
-  box-shadow: 0 12px 40px var(--shadow2);
-  display: none;
-  animation: slideUp 0.18s cubic-bezier(0.22,1,0.36,1);
-}
-#share-popup.open { display: block; }
-
-.share-popup-title {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--text2);
-  margin-bottom: 10px;
-}
-
-.share-url {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  color: var(--text);
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 12px;
-  word-break: break-all;
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-
-.share-copy-btn {
-  width: 100%;
-  padding: 9px;
-  border: none;
-  border-radius: 9px;
-  background: #22c55e;
-  color: white;
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-  margin-bottom: 18px;
-}
-.share-copy-btn:hover { background: #16a34a; }
-.share-copy-btn.copied { background: #15803d; }
-
-.share-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin-bottom: 14px;
-}
-
-.share-other-title {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--text2);
-  margin-bottom: 10px;
-}
-
-.share-links {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.share-link {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  text-decoration: none;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  transition: border-color 0.15s, background 0.15s;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block;
-}
-.share-link:hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface2));
-}
-
-@media (max-width: 600px) {
-  header { padding: 14px 16px 0; }
-  main { padding: 16px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
-  .symbol { font-size: 30px; }
-}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #080d1a;
+      --bg2: #0d1525;
+      --surface: #111d35;
+      --surface2: #302c28;
+      --border: #1e2f50;
+      --text: #f0ece4;
+      --text2: #8c8480;
+      --accent: #3b82f6;
+      --accent2: #38bdf8;
+      --shadow: rgba(0,0,0,0.4);
+      --shadow2: rgba(0,0,0,0.6);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes noiseFloat {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+  }
+  @keyframes orb1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%     { transform: translate(60px,-40px) scale(1.15); }
+    66%     { transform: translate(-30px,50px) scale(0.9); }
+  }
+  @keyframes orb2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%     { transform: translate(-70px,30px) scale(0.85); }
+    66%     { transform: translate(40px,-60px) scale(1.1); }
+  }
+  @keyframes orb3 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(30px,40px) scale(1.2); }
+  }
+  @keyframes twinkle { 0%,100%{opacity:0.15} 50%{opacity:0.9} }
+  @keyframes cardShimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes iconBounce {
+    0%,100% { transform: scale(1); }
+    40%     { transform: scale(1.2) rotate(-5deg); }
+    70%     { transform: scale(0.95) rotate(3deg); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -100px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+    animation: noiseFloat 8s linear infinite alternate;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55vw 40vh at 20% 10%, rgba(80,60,220,0.16) 0%, transparent 70%),
+      radial-gradient(ellipse 40vw 35vh at 85% 80%, rgba(56,189,248,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 30vw 25vh at 60% 45%, rgba(37,99,235,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: gradientShift 12s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb-1 { width: 50vw; height: 50vw; top: -15vw; left: -10vw; background: radial-gradient(circle, rgba(60,100,255,0.22), transparent 70%); animation: orb1 18s ease-in-out infinite; }
+  .orb-2 { width: 40vw; height: 40vw; bottom: -10vw; right: -8vw; background: radial-gradient(circle, rgba(130,60,255,0.18), transparent 70%); animation: orb2 22s ease-in-out infinite; }
+  .orb-3 { width: 25vw; height: 25vw; top: 40%; left: 55%; background: radial-gradient(circle, rgba(130,60,255,0.14), transparent 70%); animation: orb3 14s ease-in-out infinite; }
+
+  .stars { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .stars::before, .stars::after {
+    content:""; position:absolute; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.8) 0%,transparent 100%),
+      radial-gradient(1px 1px at 25% 40%,rgba(255,255,255,.6) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 8%,rgba(255,255,255,.9) 0%,transparent 100%),
+      radial-gradient(1px 1px at 55% 60%,rgba(255,255,255,.7) 0%,transparent 100%),
+      radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,.8) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 75%,rgba(255,255,255,.9) 0%,transparent 100%),
+      radial-gradient(1px 1px at 90% 35%,rgba(255,255,255,.6) 0%,transparent 100%),
+      radial-gradient(1px 1px at 15% 80%,rgba(255,255,255,.7) 0%,transparent 100%);
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  .stars::after {
+    background-image:
+      radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.6) 0%,transparent 100%),
+      radial-gradient(1px 1px at 45% 70%,rgba(255,255,255,.8) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 62% 12%,rgba(255,255,255,.9) 0%,transparent 100%),
+      radial-gradient(1px 1px at 85% 45%,rgba(255,255,255,.7) 0%,transparent 100%),
+      radial-gradient(1px 1px at 3% 92%,rgba(255,255,255,.8) 0%,transparent 100%);
+    animation: twinkle 6s ease-in-out infinite reverse;
+  }
+
+  /* HEADER */
+  header {
+    padding: 28px 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .logo-sub { font-size: 10px; font-weight: 400; color: var(--text2); margin-top: 3px; }
+
+  /* HERO */
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-title {
+    font-size: clamp(44px, 10vw, 96px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    font-weight: 400;
+    margin-bottom: 44px;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 12px var(--shadow);
+    position: relative;
+    overflow: hidden;
+    /* Touch: bigger tap target */
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--accent) 10%, transparent) 50%, transparent 70%);
+    background-size: 200% 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 50px var(--shadow2), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+    border-color: var(--accent);
+  }
+  .card:hover::before { opacity: 1; animation: cardShimmer 0.65s ease forwards; }
+  .card:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .card:hover .card-icon { animation: iconBounce 0.45s ease; }
+
+  .card-icon { font-size: 36px; line-height: 1; }
+  .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .card-desc { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 400; }
+  .card-arrow { margin-top: auto; font-size: 20px; color: var(--accent); font-weight: 800; transition: transform 0.15s; }
+  .card:hover .card-arrow { transform: translateX(4px); }
+
+  .card-primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .card-primary .card-desc { color: rgba(255,255,255,0.75); }
+  .card-primary .card-arrow { color: white; }
+  .card-primary:hover { border-color: var(--accent); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-pill strong { color: var(--accent); font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    padding: 24px 40px max(24px, env(safe-area-inset-bottom));
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    position: relative;
+    z-index: 1;
+  }
+  footer a { color: var(--text2); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* UNIVERSAL SPRING */
+  button:not(:disabled), a.card, a.dl-btn, a.back {
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease, background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s !important;
+  }
+  button:not(:disabled):active, a.dl-btn:active { transform: scale(0.95) !important; transition-duration: 0.07s !important; }
+
+  /* ── MOBILE ──────────────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    header { padding: 20px 18px; }
+    .logo { font-size: 22px; }
+    .hero { padding: 24px 16px 30px; }
+    .hero-title { letter-spacing: -2px; margin-bottom: 10px; }
+    .hero-sub { font-size: 14px; margin-bottom: 30px; }
+    .cards { padding: 0 14px; gap: 12px; }
+    .card { padding: 22px 18px; gap: 10px; border-radius: 16px; }
+    .card-icon { font-size: 30px; }
+    .card-title { font-size: 16px; }
+    .card-desc { font-size: 12px; }
+    footer { padding: 18px; margin-top: 30px; }
+    .stats-row { gap: 10px; margin-top: 24px; }
+    .stat-pill { font-size: 11px; padding: 6px 14px; }
+  }
+  @media (max-width: 380px) {
+    .cards { grid-template-columns: 1fr; }
+    .hero-title { font-size: 38px; }
+  }
 </style>
 </head>
 <body>
-
-<!-- DOWNLOAD BUTTON -->
-<a href="download.html" class="download-btn" title="Descargar">
-  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-    <polyline points="7 10 12 15 17 10"/>
-    <line x1="12" y1="15" x2="12" y2="3"/>
-  </svg>
-</a>
-
-<!-- REPORT BUTTON -->
-<a href="https://forms.gle/HCF2tjbRc9FgTPc89" target="_blank" class="report-btn" title="Denunciar">
-  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
-  </svg>
-</a>
-
-<!-- SHARE BUTTON -->
-<button class="share-btn" id="share-btn">
-  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-  </svg>
-  Compartir
-</button>
-
-<!-- SHARE POPUP -->
-<div id="share-popup">
-  <div class="share-popup-title">Enlace de esta página</div>
-  <div class="share-url">catalogosimbolos.pages.dev/index.html</div>
-  <button class="share-copy-btn" id="share-copy-btn">Copiar enlace</button>
-  <hr class="share-divider">
-  <div class="share-other-title">Nuestras otras páginas</div>
-  <div class="share-links">
-    <a class="share-link" href="https://catacatalogologo.pages.dev" target="_blank">catacatalogologo.pages.dev</a>
-    <a class="share-link" href="https://catalogopetardos.pages.dev" target="_blank">catalogopetardos.pages.dev</a>
-    <a class="share-link" href="https://sites.google.com/colegioelcarmenindautxu.com/los-los-el-reto-de-los-sedenta/p%C3%A1gina-principal-home" target="_blank">El reto de los sedentarios</a>
-  </div>
-</div>
+<div class="stars"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 
 <header>
-  <div class="header-top">
-    <div class="logo">Símbo<span>los</span><div class="logo-sub">Hecho por Jesse He con colaboración de 2 IAs</div></div>
-
-    <button class="search-trigger-btn" id="search-trigger-btn" title="Buscar por Unicode">
-      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-      </svg>
-      Buscar Unicode
-    </button>
-  </div>
-
-  <div class="tabs" id="main-tabs">
-    <button class="tab-btn active" data-tab="music">Música</button>
-    <button class="tab-btn" data-tab="math">Matemáticos</button>
-    <button class="tab-btn" data-tab="arrows">Flechas</button>
-    <button class="tab-btn" data-tab="geo">Geométricos</button>
-    <button class="tab-btn" data-tab="misc">Miscelánea</button>
-    <button class="tab-btn" data-tab="dingbats">Dingbats</button>
-    <button class="tab-btn" data-tab="emoji">Emoji</button>
-    <button class="tab-btn" data-tab="transport">Transporte</button>
+  <div>
+    <div class="logo">Símbo<span>los</span></div>
+    <div class="logo-sub">Hecho por Jesse He con colaboración de 2 IAs</div>
   </div>
 </header>
 
-<main>
+<section class="hero">
+  <h1 class="hero-title">Símbo<span>los</span></h1>
+  <p class="hero-sub">Tu catálogo de símbolos Unicode — música, matemáticas, flechas, emoji y mucho más.</p>
 
-  <div id="normal-content">
-    <!-- Subcats strip -->
-    <div class="subcat-strip" id="subcat-strip"></div>
+  <div class="cards">
+    <a class="card card-primary" href="simbolos.html">
+      <div class="card-icon">∑</div>
+      <div class="card-title">Catálogo de Símbolos</div>
+      <div class="card-desc">Explora miles de símbolos Unicode organizados por categoría. Copia, inspecciona y usa.</div>
+      <div class="card-arrow">→</div>
+    </a>
 
-    <!-- Music -->
-    <div id="music-main" class="subtab-content active"><p class="section-title">Símbolos musicales</p><div class="grid" id="music-grid"></div></div>
+    <a class="card" href="download.html">
+      <div class="card-icon">⬇</div>
+      <div class="card-title">Descargar</div>
+      <div class="card-desc">Descarga la última versión del catálogo para usar offline o en tu propio proyecto.</div>
+      <div class="card-arrow">→</div>
+    </a>
 
-    <!-- Math -->
-    <div id="math-ops" class="subtab-content"><p class="section-title">Operadores matemáticos</p><div class="grid" id="math-ops-grid"></div></div>
-    <div id="math-vars" class="subtab-content"><p class="section-title">Variables</p><div class="grid" id="math-vars-grid"></div></div>
-    <div id="math-a" class="subtab-content"><p class="section-title">Símbolos matemáticos A</p><div class="grid" id="math-a-grid"></div></div>
-    <div id="math-b" class="subtab-content"><p class="section-title">Símbolos matemáticos B</p><div class="grid" id="math-b-grid"></div></div>
-    <div id="math-sup" class="subtab-content"><p class="section-title">Suplementarios</p><div class="grid" id="math-sup-grid"></div></div>
-
-    <!-- Arrows -->
-    <div id="arr-basic" class="subtab-content"><p class="section-title">Flechas básicas</p><div class="grid" id="arr-basic-grid"></div></div>
-    <div id="arr-a" class="subtab-content"><p class="section-title">Flechas suplementarias A</p><div class="grid" id="arr-a-grid"></div></div>
-    <div id="arr-b" class="subtab-content"><p class="section-title">Flechas suplementarias B</p><div class="grid" id="arr-b-grid"></div></div>
-    <div id="arr-misc" class="subtab-content"><p class="section-title">Flechas varias</p><div class="grid" id="arr-misc-grid"></div></div>
-
-    <!-- Geo -->
-    <div id="geo-shapes" class="subtab-content"><p class="section-title">Formas geométricas</p><div class="grid" id="geo-shapes-grid"></div></div>
-    <div id="geo-blocks" class="subtab-content"><p class="section-title">Bloques</p><div class="grid" id="geo-blocks-grid"></div></div>
-    <div id="geo-box" class="subtab-content"><p class="section-title">Box Drawing</p><div class="grid" id="geo-box-grid"></div></div>
-
-    <!-- Misc -->
-    <div id="misc-tech" class="subtab-content"><p class="section-title">Técnicos</p><div class="grid" id="misc-tech-grid"></div></div>
-    <div id="misc-sym" class="subtab-content"><p class="section-title">Símbolos varios</p><div class="grid" id="misc-sym-grid"></div></div>
-    <div id="misc-zodiac" class="subtab-content"><p class="section-title">Zodiaco</p><div class="grid" id="misc-zodiac-grid"></div></div>
-    <div id="misc-astro" class="subtab-content"><p class="section-title">Astronómicos</p><div class="grid" id="misc-astro-grid"></div></div>
-
-    <!-- Dingbats -->
-    <div id="ding-classic" class="subtab-content"><p class="section-title">Dingbats clásicos</p><div class="grid" id="ding-classic-grid"></div></div>
-    <div id="ding-orn" class="subtab-content"><p class="section-title">Dingbats ornamentales</p><div class="grid" id="ding-orn-grid"></div></div>
-
-    <!-- Emoji -->
-    <div id="emo-face" class="subtab-content"><p class="section-title">Emoticonos</p><div class="grid" id="emo-face-grid"></div></div>
-    <div id="emo-pict" class="subtab-content"><p class="section-title">Pictogramas</p><div class="grid" id="emo-pict-grid"></div></div>
-    <div id="emo-sup" class="subtab-content"><p class="section-title">Suplementarios</p><div class="grid" id="emo-sup-grid"></div></div>
-
-    <!-- Transport -->
-    <div id="trans-main" class="subtab-content"><p class="section-title">Transporte</p><div class="grid" id="trans-main-grid"></div></div>
-    <div id="trans-sign" class="subtab-content"><p class="section-title">Señales</p><div class="grid" id="trans-sign-grid"></div></div>
+    <a class="card" href="https://sites.google.com/colegioelcarmenindautxu.com/los-los-el-reto-de-los-sedenta/p%C3%A1gina-principal-home" target="_blank">
+      <div class="card-icon">🏃</div>
+      <div class="card-title">El Reto de los Sedentarios</div>
+      <div class="card-desc">Proyecto STEAM — Fundación Vedruna Educación.</div>
+      <div class="card-arrow">↗</div>
+    </a>
   </div>
-</main>
 
-<!-- SEARCH POPUP -->
-<div id="search-popup-overlay">
-  <div class="search-popup-card">
-    <div class="search-type-tabs">
-      <button class="search-type-tab active" data-mode="hex">Código hex</button>
-      <button class="search-type-tab" data-mode="dec">Código dec</button>
-      <button class="search-type-tab" data-mode="char">Carácter</button>
-    </div>
-    <div class="search-input-row">
-      <div class="search-prefix" id="search-prefix">U+</div>
-      <div class="search-divider"></div>
-      <input type="text" id="search-popup-input" placeholder="ej. 2665" autocomplete="off" spellcheck="false">
-    </div>
-    <div class="search-hint" id="search-hint">Introduce un código hexadecimal Unicode, ej. <b>2665</b> → ♥</div>
-    <div class="search-popup-results">
-      <div class="search-loading" id="search-loading">Cargando</div>
-      <div class="search-popup-grid" id="search-popup-grid"></div>
-      <div class="search-popup-no-results" id="search-popup-no-results">Sin resultados</div>
-    </div>
+  <div class="stats-row">
+    <div class="stat-pill">♫ Música · ∑ Math · ← Flechas · ◆ Geo · 😀 Emoji</div>
+    <div class="stat-pill"><strong>14</strong> categorías · <strong>+50k</strong> símbolos</div>
   </div>
-</div>
+</section>
 
-<!-- INFO MODAL -->
-<div id="info-modal">
-  <div class="modal-card">
-    <button class="modal-close" id="modal-close">✕</button>
-    <div class="modal-symbol font-symbols" id="modal-symbol"></div>
-    <div class="modal-grid">
-      <div class="modal-row">
-        <span class="modal-label">Carácter</span>
-        <span class="modal-value" id="modal-char"></span>
-      </div>
-      <div class="modal-row">
-        <span class="modal-label">Unicode</span>
-        <span class="modal-value" id="modal-unicode"></span>
-      </div>
-      <div class="modal-row">
-        <span class="modal-label">HTML Dec</span>
-        <span class="modal-value" id="modal-html-dec"></span>
-      </div>
-      <div class="modal-row">
-        <span class="modal-label">HTML Hex</span>
-        <span class="modal-value" id="modal-html-hex"></span>
-      </div>
-      <div class="modal-row">
-        <span class="modal-label">CSS</span>
-        <span class="modal-value" id="modal-css"></span>
-      </div>
-      <div class="modal-row">
-        <span class="modal-label">JS</span>
-        <span class="modal-value" id="modal-js"></span>
-      </div>
-    </div>
-    <div class="modal-copy-row">
-      <button class="modal-copy-btn" id="modal-copy-char">Copiar símbolo</button>
-      <button class="modal-copy-btn" id="modal-copy-html">Copiar HTML</button>
-      <button class="modal-copy-btn" id="modal-copy-css">Copiar CSS</button>
-      <button class="modal-copy-btn" id="modal-copy-unicode">Copiar U+code</button>
-    </div>
-  </div>
-</div>
+<footer>
+  <a href="simbolos.pages.dev">simbolos.pages.dev</a> · v4.2.5 · Jesse He · 2026
+</footer>
 
 <script>
-/* ── SUBCATEGORIES ─────────────────────────────────────────── */
-const SUBCATS = {
-  music:     [{ id:"music-main",   name:"Símbolos musicales" }],
-  math:      [{ id:"math-ops",     name:"Operadores" },
-              { id:"math-vars",    name:"Variables" },
-              { id:"math-a",       name:"Símbolos A" },
-              { id:"math-b",       name:"Símbolos B" },
-              { id:"math-sup",     name:"Suplementarios" }],
-  arrows:    [{ id:"arr-basic",    name:"Básicas" },
-              { id:"arr-a",        name:"Supl. A" },
-              { id:"arr-b",        name:"Supl. B" },
-              { id:"arr-misc",     name:"Varias" }],
-  geo:       [{ id:"geo-shapes",   name:"Formas" },
-              { id:"geo-blocks",   name:"Bloques" },
-              { id:"geo-box",      name:"Box Drawing" }],
-  misc:      [{ id:"misc-tech",    name:"Técnicos" },
-              { id:"misc-sym",     name:"Varios" },
-              { id:"misc-zodiac",  name:"Zodiaco" },
-              { id:"misc-astro",   name:"Astronómicos" }],
-  dingbats:  [{ id:"ding-classic", name:"Clásicos" },
-              { id:"ding-orn",     name:"Ornamentales" }],
-  emoji:     [{ id:"emo-face",     name:"Emoticonos" },
-              { id:"emo-pict",     name:"Pictogramas" },
-              { id:"emo-sup",      name:"Suplementarios" }],
-  transport: [{ id:"trans-main",   name:"Transporte" },
-              { id:"trans-sign",   name:"Señales" }]
-};
-
-/* ── SYMBOL INDEX (for search) ─────────────────────────────── */
-const allSymbols = []; // { sym, cp, fontClass }
-
-/* ── SYMBOL GENERATION ─────────────────────────────────────── */
-function createBox(sym, cp, fontClass = "") {
-  const box = document.createElement("div");
-  box.className = "box";
-
-  const symDiv = document.createElement("div");
-  symDiv.className = "symbol " + fontClass;
-  symDiv.textContent = sym;
-
-  const actions = document.createElement("div");
-  actions.className = "box-actions";
-
-  const copyBtn = document.createElement("button");
-  copyBtn.className = "copy-btn";
-  copyBtn.textContent = "Copiar";
-
-  const infoBtn = document.createElement("button");
-  infoBtn.className = "info-btn";
-  infoBtn.textContent = "Info";
-
-  copyBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    copyWithFeedback(sym, copyBtn);
-  });
-
-  infoBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    openModal(sym, cp, fontClass);
-  });
-
-  box.addEventListener("click", () => openModal(sym, cp, fontClass));
-
-  actions.appendChild(copyBtn);
-  actions.appendChild(infoBtn);
-  box.appendChild(symDiv);
-  box.appendChild(actions);
-  return box;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
 }
-
-function addSymbolToGrid(sym, cp, gridId, fontClass = "") {
-  const grid = document.getElementById(gridId);
-  if (!grid) return;
-  const box = createBox(sym, cp, fontClass);
-  grid.appendChild(box);
-  allSymbols.push({ sym, cp, fontClass });
-}
-
-function generateSymbols(start, end, gridId, fontClass = "") {
-  for (let cp = start; cp <= end; cp++) {
-    try {
-      const sym = String.fromCodePoint(cp);
-      addSymbolToGrid(sym, cp, gridId, fontClass);
-    } catch {}
-  }
-}
-
-/* ── COPY WITH FEEDBACK ────────────────────────────────────── */
-function copyWithFeedback(text, btn) {
-  const prev = btn.textContent;
-
-  function onSuccess() {
-    btn.textContent = "✓";
-    btn.classList.add("copied");
-    setTimeout(() => {
-      btn.textContent = prev;
-      btn.classList.remove("copied");
-    }, 1200);
-  }
-
-  function onFail() {
-    btn.textContent = "✗";
-    setTimeout(() => { btn.textContent = prev; }, 1200);
-  }
-
-  function fallback() {
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.cssText = "position:fixed;top:-999px;left:-999px;opacity:0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      ok ? onSuccess() : onFail();
-    } catch { onFail(); }
-  }
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
-  } else {
-    fallback();
-  }
-}
-
-/* ── INFO MODAL ────────────────────────────────────────────── */
-function openModal(sym, cp, fontClass) {
-  const hex = cp.toString(16).toUpperCase().padStart(4, "0");
-  document.getElementById("modal-symbol").textContent = sym;
-  document.getElementById("modal-symbol").className = "modal-symbol " + fontClass;
-  document.getElementById("modal-char").textContent = sym;
-  document.getElementById("modal-unicode").textContent = "U+" + hex;
-  document.getElementById("modal-html-dec").textContent = "&#" + cp + ";";
-  document.getElementById("modal-html-hex").textContent = "&#x" + hex + ";";
-  document.getElementById("modal-css").textContent = "\\" + hex;
-  document.getElementById("modal-js").textContent = "\\u{" + hex + "}";
-
-  document.getElementById("modal-copy-char").onclick    = () => copyWithFeedback(sym, document.getElementById("modal-copy-char"));
-  document.getElementById("modal-copy-html").onclick    = () => copyWithFeedback("&#x" + hex + ";", document.getElementById("modal-copy-html"));
-  document.getElementById("modal-copy-css").onclick     = () => copyWithFeedback("\\" + hex, document.getElementById("modal-copy-css"));
-  document.getElementById("modal-copy-unicode").onclick = () => copyWithFeedback("U+" + hex, document.getElementById("modal-copy-unicode"));
-
-  document.getElementById("info-modal").classList.add("open");
-}
-
-document.getElementById("modal-close").onclick = () =>
-  document.getElementById("info-modal").classList.remove("open");
-
-document.getElementById("info-modal").addEventListener("click", (e) => {
-  if (e.target === document.getElementById("info-modal"))
-    document.getElementById("info-modal").classList.remove("open");
-});
-
-/* ── TABS ──────────────────────────────────────────────────── */
-let currentTab = "music";
-
-function activateTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-
-  const subcats = SUBCATS[tab];
-  const strip = document.getElementById("subcat-strip");
-  strip.innerHTML = "";
-
-  subcats.forEach((sc, i) => {
-    const btn = document.createElement("button");
-    btn.className = "subcat-btn" + (i === 0 ? " active" : "");
-    btn.textContent = sc.name;
-    btn.addEventListener("click", () => {
-      strip.querySelectorAll(".subcat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      showSubcategory(sc.id);
-    });
-    strip.appendChild(btn);
-  });
-
-  showSubcategory(subcats[0].id);
-}
-
-function showSubcategory(id) {
-  document.querySelectorAll(".subtab-content").forEach(c => c.classList.remove("active"));
-  const el = document.getElementById(id);
-  if (el) el.classList.add("active");
-}
-
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-});
-
-/* ── SHARE POPUP ───────────────────────────────────────────── */
-const shareBtn   = document.getElementById("share-btn");
-const sharePopup = document.getElementById("share-popup");
-const shareCopy  = document.getElementById("share-copy-btn");
-
-shareBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  sharePopup.classList.toggle("open");
-});
-
-document.addEventListener("click", (e) => {
-  if (!sharePopup.contains(e.target) && e.target !== shareBtn)
-    sharePopup.classList.remove("open");
-});
-
-shareCopy.addEventListener("click", () => {
-  copyWithFeedback("https://catalogosimbolos.pages.dev/index.html", shareCopy);
-});
-
-/* ── SEARCH POPUP ──────────────────────────────────────────── */
-let searchMode = "hex";
-
-const searchOverlay   = document.getElementById("search-popup-overlay");
-const searchInput     = document.getElementById("search-popup-input");
-const searchPrefix    = document.getElementById("search-prefix");
-const searchHint      = document.getElementById("search-hint");
-const searchGrid      = document.getElementById("search-popup-grid");
-const searchLoading   = document.getElementById("search-loading");
-const searchNoResults = document.getElementById("search-popup-no-results");
-
-const MODES = {
-  hex: {
-    prefix: "U+",
-    hint: 'Introduce un código hexadecimal Unicode, ej. <b>2665</b> → ♥',
-    placeholder: "ej. 2665"
-  },
-  dec: {
-    prefix: "#",
-    hint: 'Introduce el código decimal, ej. <b>9829</b> → ♥',
-    placeholder: "ej. 9829"
-  },
-  char: {
-    prefix: "→",
-    hint: 'Pega o escribe el carácter directamente, ej. <b>♥</b>',
-    placeholder: "ej. ♥"
-  }
-};
-
-document.getElementById("search-trigger-btn").addEventListener("click", () => {
-  searchOverlay.classList.add("open");
-  setTimeout(() => searchInput.focus(), 80);
-});
-
-searchOverlay.addEventListener("click", (e) => {
-  if (e.target === searchOverlay) closeSearchPopup();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeSearchPopup();
-});
-
-function closeSearchPopup() {
-  searchOverlay.classList.remove("open");
-  searchInput.value = "";
-  clearSearchResults();
-}
-
-document.querySelectorAll(".search-type-tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".search-type-tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    searchMode = tab.dataset.mode;
-    const cfg = MODES[searchMode];
-    searchPrefix.textContent = cfg.prefix;
-    searchHint.innerHTML = cfg.hint;
-    searchInput.placeholder = cfg.placeholder;
-    searchInput.value = "";
-    clearSearchResults();
-    searchInput.focus();
-  });
-});
-
-function clearSearchResults() {
-  searchGrid.innerHTML = "";
-  searchLoading.classList.remove("show");
-  searchNoResults.classList.remove("show");
-}
-
-let searchTimer;
-searchInput.addEventListener("input", () => {
-  clearTimeout(searchTimer);
-  const val = searchInput.value.trim();
-  if (!val) { clearSearchResults(); return; }
-
-  // Show loading immediately
-  searchGrid.innerHTML = "";
-  searchNoResults.classList.remove("show");
-  searchLoading.classList.add("show");
-
-  searchTimer = setTimeout(() => {
-    runPopupSearch(val);
-  }, 400);
-});
-
-function runPopupSearch(query) {
-  searchLoading.classList.remove("show");
-  searchGrid.innerHTML = "";
-  searchNoResults.classList.remove("show");
-
-  let matches = [];
-
-  if (searchMode === "hex") {
-    const q = query.replace(/^u\+/i, "").toUpperCase();
-    matches = allSymbols.filter(({ cp }) =>
-      cp.toString(16).toUpperCase().startsWith(q)
-    );
-  } else if (searchMode === "dec") {
-    const q = query.replace(/\D/g, "");
-    if (!q) { searchNoResults.classList.add("show"); return; }
-    matches = allSymbols.filter(({ cp }) =>
-      cp.toString().startsWith(q)
-    );
-  } else if (searchMode === "char") {
-    const cp = query.codePointAt(0);
-    matches = allSymbols.filter(s => s.cp === cp);
-  }
-
-  if (matches.length === 0) {
-    searchNoResults.classList.add("show");
-    return;
-  }
-
-  matches.slice(0, 120).forEach(({ sym, cp, fontClass }) => {
-    searchGrid.appendChild(createBox(sym, cp, fontClass));
-  });
-}
-
-/* ── OLD SEARCH FUNCTIONS REMOVED ─────────────────────────── */
-
-/* ── POPULATE ALL SYMBOLS ──────────────────────────────────── */
-const musicSymbols = [
-  "♪","♫","♩","♬","♭","♯","♮",
-  "𝅝","𝅗𝅥","𝅘𝅥","𝅘𝅥𝅮","𝅘𝅥𝅯","𝅘𝅥𝅰","𝅘𝅥𝅱","𝅘𝅥𝅲","𝅥",
-  "𝄽","𝄾","𝄿","𝅀","𝅁","𝅂",
-  "𝄞","𝄢","𝄡",
-  "𝄐","𝄑","𝄒","𝄓","𝄔","𝄕","𝄖","𝄗","𝄘","𝄙","𝄚",
-  "𝄴","𝄵","𝄶","𝄷","𝄀","𝄁","𝄂","𝄃","𝄄",
-  "𝆏","𝆑","𝆒","𝆓","𝆔","𝆕","𝆖","𝆗","𝆘","𝆙","𝆚"
-];
-musicSymbols.forEach(sym => addSymbolToGrid(sym, sym.codePointAt(0), "music-grid", "font-music"));
-
-generateSymbols(0x2200, 0x22FF, "math-ops-grid", "font-math");
-
-/* Variables e incógnitas — letras itálicas matemáticas */
-const mathVars = [
-  // Incógnitas clásicas: x y z w
-  0x1D465, 0x1D466, 0x1D467, 0x1D464,
-  // Variables comunes: a b c d e f g h i j k l m n
-  0x1D44E, 0x1D44F, 0x1D450, 0x1D451, 0x1D452, 0x1D453, 0x1D454,
-  0x210E, /* ℎ — U+1D455 está vacío en Unicode, se usa U+210E (Planck constant) */
-  0x1D456, 0x1D457, 0x1D458, 0x1D459, 0x1D45A, 0x1D45B,
-  // o p q r s t u v
-  0x1D45C, 0x1D45D, 0x1D45E, 0x1D45F, 0x1D460, 0x1D461, 0x1D462, 0x1D463,
-  // Griegas más usadas: α β γ δ ε θ λ μ π σ φ ω
-  0x1D6FC, 0x1D6FD, 0x1D6FE, 0x1D6FF,
-  0x1D700, 0x1D703, 0x1D706, 0x1D707,
-  0x1D70B, 0x1D70E, 0x1D719, 0x1D714,
-];
-mathVars.forEach(cp => {
-  try {
-    const sym = String.fromCodePoint(cp);
-    addSymbolToGrid(sym, cp, "math-vars-grid", "font-math-vars");
-  } catch {}
-});
-
-generateSymbols(0x27C0, 0x27EF, "math-a-grid", "font-math");
-generateSymbols(0x2980, 0x29FF, "math-b-grid", "font-math");
-generateSymbols(0x2A00, 0x2AFF, "math-sup-grid", "font-math");
-
-generateSymbols(0x2190, 0x21FF, "arr-basic-grid", "font-symbols");
-generateSymbols(0x27F0, 0x27FF, "arr-a-grid", "font-symbols");
-generateSymbols(0x2900, 0x297F, "arr-b-grid", "font-symbols");
-generateSymbols(0x2B00, 0x2BFF, "arr-misc-grid", "font-symbols");
-
-generateSymbols(0x25A0, 0x25FF, "geo-shapes-grid", "font-symbols");
-generateSymbols(0x2580, 0x259F, "geo-blocks-grid", "font-symbols");
-generateSymbols(0x2500, 0x257F, "geo-box-grid", "font-symbols");
-
-generateSymbols(0x2300, 0x23FF, "misc-tech-grid", "font-symbols");
-generateSymbols(0x2600, 0x26FF, "misc-sym-grid", "font-symbols");
-generateSymbols(0x2648, 0x2653, "misc-zodiac-grid", "font-symbols");
-generateSymbols(0x2609, 0x263F, "misc-astro-grid", "font-symbols");
-
-generateSymbols(0x2700, 0x27BF, "ding-classic-grid", "font-symbols");
-generateSymbols(0x1F650, 0x1F67F, "ding-orn-grid", "font-symbols");
-
-generateSymbols(0x1F600, 0x1F64F, "emo-face-grid", "font-emoji");
-generateSymbols(0x1F300, 0x1F5FF, "emo-pict-grid", "font-emoji");
-generateSymbols(0x1F900, 0x1F9FF, "emo-sup-grid", "font-emoji");
-
-generateSymbols(0x1F680, 0x1F6C5, "trans-main-grid", "font-emoji");
-generateSymbols(0x1F6C6, 0x1F6FF, "trans-sign-grid", "font-emoji");
-
-/* ── INIT ──────────────────────────────────────────────────── */
-activateTab("music");
 </script>
 </body>
 </html>
